@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singularity</title>
+<meta name="claude:search" content="Singularity is a spaced-repetition revision tracker for JEE and NEET students. It has chapter checklists, formula flashcards, a study streak, a revision calendar and a focus timer in a black and lime design with bold headlines.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={theme:{extend:{colors:{emerald:{400:"#34D399",700:"#047857"},green:{400:"#22C55E",500:"#22C55E"},zinc:tailwind.colors.neutral}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{color-scheme:dark}:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{background:#070707;color:#e4e4e7;font-family:Inter,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.card{background:#0D0D0D;border:1px solid #333333;border-radius:14px;padding:14px}
+.btn{background:#10B981;color:#0A0A0A;font-weight:600;border-radius:9px;padding:7px 13px;font-size:14px}
+.ghost{border:1px solid #444444;border-radius:9px;padding:6px 11px;font-size:13px}
+.on{background:#10B981;color:#0A0A0A;border-color:#10B981}
+input,select,textarea{background:#0E0E0E;border:1px solid #444444;border-radius:9px;padding:9px;width:100%;color:#e4e4e7}
+:focus-visible{outline:2px solid #10B981;outline-offset:2px}
+.glow{box-shadow:0 0 22px #10B98155;border-color:#10B981}
+svg.logo{filter:drop-shadow(0 0 6px #10B981)}
+.flip{perspective:900px;cursor:pointer;height:190px}
+.inner{position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.f .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.back{transform:rotateY(180deg);border-color:#10B981}
+dialog{background:#0E0E0E;color:#e4e4e7;border:1px solid #444444;border-radius:14px;width:min(420px,92vw)}
+dialog::backdrop{background:#000b}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+body{background:radial-gradient(900px 500px at 85% -10%,#10B98122,transparent),#070707}
+.card{background:linear-gradient(160deg,#0D0D0D,#0A0A0A);border-radius:20px;padding:18px}
+.btn{background:linear-gradient(135deg,#10B981,#10B981);border-radius:999px;padding:8px 16px}
+.ghost{border-radius:999px}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px}
+aside{position:sticky;top:12px;height:calc(100vh - 40px);overflow:auto;display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;color:#a1a1aa;font-weight:600}
+.nav.on{box-shadow:0 0 20px #10B98166}
+.scroll{max-height:calc(100vh - 250px);min-height:220px;overflow:auto}
+.hero{background:linear-gradient(120deg,#10B981,#10B981);border:0;color:#0A0A0A}
+.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(#10B981 calc(var(--v)*1%),#333333 0);filter:drop-shadow(0 0 5px #10B98188)}
+.ring span{width:52px;height:52px;border-radius:50%;background:#0D0D0D;display:grid;place-items:center;font-size:13px}
+@media(max-width:700px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.scroll{max-height:none}}
+.card{border:2px solid #2a2a2a}.glow,.card.glow{border-color:#10B981}.hero,.card.hero{background:#10B981;color:#0A0A0A;border:0}.hero h3{font-size:2.25rem}.btn,.ghost,.nav{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:400}dialog{position:fixed;inset:0;margin:auto;padding:28px;border-radius:28px;box-shadow:0 24px 80px #000,0 0 40px #10B98122}
+dialog[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
+dialog>.ghost[data-a=close]{display:block;width:100%;border:0;color:#a1a1aa}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog{padding:0;width:min(460px,92vw);max-height:90vh;border:1px solid #ffffff1f;background:linear-gradient(165deg,#1b1b1b,#0b0b0b 60%);box-shadow:0 40px 100px #000,0 0 0 1px #000,0 0 60px #10B98126,inset 0 1px 0 #ffffff1a}
+dialog[open]{animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+.sheet{position:relative;padding:30px 26px 26px;text-align:center}
+.sheet:before{content:"";position:absolute;top:0;left:20%;right:20%;height:3px;background:linear-gradient(90deg,transparent,#10B981,transparent)}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#ffffff12;color:#d4d4d4}
+.ico{width:66px;height:66px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#6ee7b7,#10B981 50%,#047857);color:#0A0A0A;box-shadow:0 10px 30px #10B98155,inset 0 2px 0 #fff9}
+.ico svg{width:30px;height:30px}
+dialog h2,dialog h3{font-size:1.9rem;line-height:1.15;margin-bottom:10px}
+dialog form.card{border:0;background:none;padding:0;margin:0;box-shadow:none;max-width:none}
+dialog label{text-align:left;color:#a3a3a3;font-size:.85rem}
+dialog input:not([type=checkbox]),dialog select,dialog textarea{background:#000;border:1px solid #333;border-radius:14px;padding:13px 15px;margin-top:4px;color:#fff;font-size:1rem}
+dialog input:focus,dialog textarea:focus,dialog select:focus{border-color:#10B981;box-shadow:0 0 0 4px #10B98122;outline:0}
+dialog .btn{width:100%;padding:14px;font-size:1.1rem;box-shadow:0 8px 24px #10B98140}
+dialog .grid .btn{font-size:1rem}
+.fade{animation:pop .3s ease-out}
+@media(prefers-reduced-motion:reduce){dialog[open],.fade{animation:none}}
+#shade{position:fixed;inset:0;z-index:25;background:#000c;backdrop-filter:blur(8px)}
+#shade[hidden],#dock[hidden]{display:none}
+#dock{position:fixed;left:12px;bottom:12px;z-index:30;width:min(360px,72vw);padding:10px;border-radius:24px;background:linear-gradient(165deg,#1d1d1d,#0b0b0b);border:1px solid #10B98166;box-shadow:0 18px 50px #000,0 0 28px #10B98133;animation:pop .35s ease-out}
+#dock .bar{display:flex;align-items:center;gap:8px;padding:0 4px 8px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:#10B981}
+#dock .bar span{flex:1}
+#dockbig,#dockx{background:#ffffff14;color:#eee;border-radius:99px;padding:4px 12px}
+#dock iframe{display:block;border-radius:16px}
+#dock.big{left:0;right:0;bottom:0;top:0;margin:auto;height:max-content;width:min(640px,94vw);padding:16px}
+#dock.big iframe{height:min(520px,72vh)!important}
+body{min-height:100dvh;background-attachment:fixed;background-repeat:no-repeat}
+.hole{overflow:visible;cursor:pointer;touch-action:manipulation;flex:none;filter:drop-shadow(0 0 5px #10B98188);transition:filter .4s}
+.hole.pulse{filter:drop-shadow(0 0 10px #22C55E) drop-shadow(0 0 24px #10B981)}
+.spin{animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.flow{animation:flow 2s linear infinite}@keyframes flow{to{stroke-dashoffset:-76}}
+@media(prefers-reduced-motion:reduce){.spin,.flow{animation:none}}
+main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
+main>header h2{font-size:clamp(1.8rem,3.4vw,3rem)!important}
+@media(max-width:700px){main>header{grid-template-columns:1fr}}
+.btn{background:#22C55E;color:#04130a;transition:transform .15s,box-shadow .25s}.btn:active,.ghost:active{transform:scale(.96)}
+.ghost.on,.hero,.card.hero,.navbar-ind{background:radial-gradient(120% 140% at 50% 0%,#10B98133,transparent 70%),#111916;color:#ecfdf5;border:1px solid #10B981;box-shadow:0 0 18px #10B98140,inset 0 0 24px #10B98122}
+.nav{position:relative;z-index:1}.nav.on{background:none;color:#ecfdf5;box-shadow:none}
+.navbar-ind{position:absolute;border-radius:14px;pointer-events:none;transition:top .35s,left .35s,width .35s,height .35s}
+main div.card:not(.face){transition:transform .25s,box-shadow .25s,border-color .25s}
+@media(hover:hover){main div.card:not(.face):hover{transform:translateY(-3px);box-shadow:0 12px 30px #0008,0 0 18px #10B98126}}
+@property --v{syntax:"<number>";inherits:true;initial-value:0}
+.ring{transition:--v .8s ease-out}
+.xp{height:8px;border-radius:9px;background:#ffffff14;margin-top:10px;overflow:hidden}.xp i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#10B981,#22C55E);box-shadow:0 0 10px #22C55E;transition:width .8s ease-out}
+.burst{animation:burst .9s ease-out}@keyframes burst{30%{box-shadow:0 0 0 8px #10B98155,0 0 50px #22C55E;transform:scale(1.07)}}
+.burst svg{filter:drop-shadow(0 0 10px #22C55E)}
+@media(prefers-reduced-motion:reduce){.burst{animation:none}.ring,.xp i,.navbar-ind{transition:none}}
+@media(max-width:700px){aside{position:relative!important;top:0}}
+body{background:#070908!important}
+.card{background:rgba(16,24,20,.85)!important;border:1px solid rgba(16,185,129,.22);backdrop-filter:blur(12px)}
+.card.glow{border-color:#10B981}
+.card.hero{background:radial-gradient(circle at 0 0,#10B98159,transparent 60%),rgba(9,22,16,.92)!important;border:1px solid #10B981;color:#fff}
+.btn{background:#10B981;color:#04130C}
+.ghost.on{background:rgba(16,185,129,.16);color:#34D399;border-color:#10B981}
+.nav.on{color:#34D399}
+.navbar-ind{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.35);box-shadow:inset 3px 0 0 #39ff9c,-4px 0 14px #39ff9c55}
+.qtabs{position:relative}.qtabs>button{position:relative;z-index:1}.qtabs>button.on{background:none;border-color:transparent;box-shadow:none}
+.qpill{position:absolute;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid #10B981;box-shadow:0 0 16px #10B98140;transition:left .35s,width .35s;pointer-events:none}
+main div.card:not(.face):active{transform:translateY(-2px);border-color:#10B981}
+@media(hover:hover){main div.card:not(.face):hover{transform:translateY(-2px);border-color:#10B981}}
+.sr{position:relative;width:66px;height:66px;margin:auto;display:grid;place-items:center;font-size:13px}
+.sr svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke-width:5;stroke:#ffffff14}
+.sr .val{stroke:#10B981;stroke-dasharray:100;transition:stroke-dashoffset .9s ease-out;filter:drop-shadow(0 0 3px #10B981)}
+.burst{position:relative}.burst::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:2px solid #34D399;animation:ripple .9s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(3.2);opacity:0}}
+details.running{border-color:#10B981;animation:beat 2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 22px #10B981aa}}
+@media(prefers-reduced-motion:reduce){details.running,.burst::after{animation:none}.sr .val,.qpill{transition:none}}
+</style></head>
+<body>
+<div id="app" class="max-w-7xl mx-auto p-4 pb-28">Loading…</div>
+<details class="fixed bottom-20 right-3 card z-10"><summary class="cursor-pointer text-sm">⏱ Focus <b id="clock" class="mono text-emerald-400">25:00</b></summary>
+<div class="flex gap-2 mt-2"><button class="ghost" data-a="timer" data-v="25">25 min</button><button class="ghost" data-a="timer" data-v="50">50 min</button><button class="ghost" data-a="stop">Stop</button></div></details>
+<dialog id="dlg"></dialog>
+<div id="shade" hidden></div>
+<div id="dock" hidden><div class="bar"><span>♫ Now playing</span><button id="dockbig">⤢ Expand</button><button id="dockx" aria-label="Close player">✕</button></div><div id="sph"></div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const fb=initializeApp({apiKey:"AIzaSyCRkBpd7Kxa4eyoFgk-qiUeGnhWHMbjvCE",authDomain:"jee-neet-revision.firebaseapp.com",projectId:"jee-neet-revision",storageBucket:"jee-neet-revision.firebasestorage.app",messagingSenderId:"646603226912",appId:"1:646603226912:web:fba9eb186353421fd1e145",measurementId:"G-QRZ9GRXPED"});
+const auth=getAuth(fb),db=getFirestore(fb);
+
+// Chapters: "class 11 list / class 12 list"
+const SYL={
+Physics:"Units and Measurements|Motion in a Straight Line|Motion in a Plane|Laws of Motion|Work, Energy and Power|Rotational Motion|Gravitation|Properties of Solids|Fluids|Thermal Properties|Thermodynamics|Kinetic Theory|Oscillations|Waves/Electric Charges and Fields|Potential and Capacitance|Current Electricity|Moving Charges and Magnetism|Magnetism and Matter|EM Induction|Alternating Current|EM Waves|Ray Optics|Wave Optics|Dual Nature|Atoms|Nuclei|Semiconductors",
+Chemistry:"Mole Concept|Structure of Atom|Periodicity|Chemical Bonding|Thermodynamics|Equilibrium|Redox Reactions|p-Block (13–14)|Organic: Basic Principles|Hydrocarbons/Solutions|Electrochemistry|Chemical Kinetics|p-Block (15–18)|d- and f-Block|Coordination Compounds|Haloalkanes and Haloarenes|Alcohols, Phenols, Ethers|Aldehydes, Ketones, Acids|Amines|Biomolecules",
+Mathematics:"Sets|Relations and Functions|Trigonometry|Complex Numbers and Quadratics|Linear Inequalities|Permutations and Combinations|Binomial Theorem|Sequences and Series|Straight Lines|Conic Sections|3D Geometry Intro|Limits and Derivatives|Statistics|Probability/Relations and Functions II|Inverse Trigonometry|Matrices|Determinants|Continuity and Differentiability|Applications of Derivatives|Integrals|Applications of Integrals|Differential Equations|Vectors|3D Geometry|Probability II",
+Biology:"The Living World|Biological Classification|Plant Kingdom|Animal Kingdom|Morphology of Flowering Plants|Anatomy of Flowering Plants|Structural Organisation in Animals|Cell: Unit of Life|Biomolecules|Cell Cycle|Photosynthesis|Respiration in Plants|Plant Growth|Breathing and Exchange of Gases|Body Fluids and Circulation|Excretion|Locomotion and Movement|Neural Control|Chemical Coordination/Reproduction in Flowering Plants|Human Reproduction|Reproductive Health|Inheritance and Variation|Molecular Basis of Inheritance|Evolution|Human Health and Disease|Microbes in Human Welfare|Biotechnology: Principles|Biotechnology: Applications|Organisms and Populations|Ecosystem|Biodiversity"};
+// subject~chapter~front~back
+const CARDS=`Physics~Motion in a Plane~Projectile range and max height~R = u² sin2θ / g; H = u² sin²θ / 2g
+Physics~Rotational Motion~Acceleration rolling down an incline~a = g sinθ / (1 + I/MR²)
+Physics~Gravitation~Escape and orbital speed~vₑ = √(2GM/R); vₒ = √(GM/r)
+Physics~Fluids~Bernoulli's equation~P + ½ρv² + ρgh = constant
+Physics~Oscillations~Period of a spring and a simple pendulum~2π√(m/k); 2π√(L/g)
+Physics~Current Electricity~Drift velocity and current~I = neAv_d
+Physics~Ray Optics~Lens maker's formula (in air)~1/f = (μ−1)(1/R₁ − 1/R₂)
+Physics~Dual Nature~Photoelectric equation~K_max = hν − φ
+Chemistry~Thermodynamics~Gibbs energy relations~ΔG = ΔH − TΔS; ΔG° = −RT ln K
+Chemistry~Electrochemistry~Nernst equation at 298 K~E = E° − (0.0591/n) log Q
+Chemistry~Chemical Kinetics~First-order half-life~t½ = 0.693 / k
+Chemistry~Solutions~Elevation in boiling point~ΔT_b = i K_b m
+Chemistry~Haloalkanes and Haloarenes~Finkelstein reaction~R–X + NaI → R–I + NaX (dry acetone; X = Cl, Br)
+Chemistry~Alcohols, Phenols, Ethers~Reimer–Tiemann reaction~Phenol + CHCl₃ + NaOH, then H⁺ → salicylaldehyde
+Chemistry~Aldehydes, Ketones, Acids~Cannizzaro reaction~Aldehyde with no α-H + conc. alkali → alcohol + carboxylate
+Chemistry~Amines~Hoffmann bromamide degradation~RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O
+Mathematics~Binomial Theorem~General term of (a+b)ⁿ~T(r+1) = ⁿCᵣ aⁿ⁻ʳ bʳ
+Mathematics~Conic Sections~Eccentricity of an ellipse (a>b)~e = √(1 − b²/a²)
+Mathematics~Integrals~∫ dx / (x² + a²)~(1/a) tan⁻¹(x/a) + C
+Mathematics~Integrals~Integration by parts~∫u v dx = u∫v dx − ∫(u′∫v dx) dx
+Mathematics~Vectors~Scalar triple product meaning~[a b c] = signed volume of the parallelepiped
+Mathematics~Probability II~Bayes' theorem~P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)
+Biology~Cell: Unit of Life~Which organelle is the powerhouse of the cell?~Mitochondrion: site of aerobic respiration and ATP production
+Biology~Photosynthesis~Primary CO₂ acceptor in C3 and C4 plants~C3: RuBP. C4: PEP
+Biology~Excretion~Functional unit of the kidney~Nephron
+Biology~Molecular Basis of Inheritance~Central dogma~DNA → RNA → protein
+Biology~Human Reproduction~Site of fertilisation~Ampullary-isthmic junction of the fallopian tube
+Biology~Biotechnology: Principles~EcoRI recognition site~5′-GAATTC-3′, cut between G and A`.split('\n').map((l,i)=>{const[s,c,q,a]=l.split('~');return{id:'p'+i,s,c,q,a}});
+
+const LAD=[1,3,7,14,30],$=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const day=(d=new Date())=>d.toLocaleDateString('en-CA');
+const add=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n))};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const hole=size=>`<svg class="hole" width="${size}" height="${size}" viewBox="-60 -60 120 120" role="img" aria-label="Singularity logo">
+<g transform="rotate(-20) scale(1 .36)" fill="none" stroke="#10B981" stroke-linecap="round"><g class="spin"><circle r="50" stroke-width="3" stroke-dasharray="70 20 30 37"/><circle r="42" stroke-width="7" opacity=".55" stroke-dasharray="100 32"/><circle r="34" stroke-width="3" stroke="#22C55E" stroke-dasharray="40 14"/><g fill="#bbf7d0" stroke="none"><circle cx="55" r="2.5"/><circle cy="-47" r="2"/><circle cx="-38" cy="25" r="2"/></g></g></g>
+<circle r="23" fill="#09090B"/><circle r="24" fill="none" stroke="#22C55E" stroke-width="1.8"/>
+<g transform="rotate(-20) scale(1 .36)" fill="none"><path class="flow" d="M-42 0A42 42 0 0 0 42 0" stroke="#10B981" stroke-width="7" stroke-dasharray="30 8"/></g><g class="fall" fill="#86efac"></g></svg>`;
+let user,unsub,S=null,qt='Today',cls=11,tab='Home',subj='Physics',chap='',month=day().slice(0,7),sel=day(),err='';
+const subjects=()=>['Physics','Chemistry',S.exam==='NEET'?'Biology':'Mathematics'];
+const chapters=s=>SYL[s].split(/[|/]/);
+const save=()=>{user.guest?localStorage.setItem('looprev',JSON.stringify(S)):setDoc(doc(db,'users',user.uid),S).catch(e=>alert('Not saved: '+e.message));render()};
+
+const active=()=>{if(!S.days.includes(day()))S.days.push(day())};
+const streak=()=>{const has=x=>S.days.includes(x);let d=day(),n=0,i=0,used=-99;if(!has(d))d=add(d,-1);for(;;i++,d=add(d,-1)){if(has(d))n++;else if(n+i>=0&&i-used>=7&&has(add(d,-1)))used=i;else break}return n};
+const log=t=>(S.log[day()]??=[]).push(t);
+const ch=k=>S.ch[k]??={t:false,p:false,r:[false,false,false]};
+const parse=t=>[...new Set(String(t||'').split(/\D+/).map(Number).filter(n=>n>0&&n<=365))].sort((a,b)=>a-b);
+const queue=(k,name,notes='',plan=S.plan)=>{if(!S.items[k]){const d=parse(plan);S.items[k]={name,notes,stage:0,due:add(day(),d[0]||1),...(d.length&&{days:d,start:day()})};log('Studied: '+name)}};
+
+onAuthStateChanged(auth,u=>{unsub?.();user=u;S=null;dlg.close();
+ if(!u){player();return login()}
+ app.textContent='Loading your data…';
+ unsub=onSnapshot(doc(db,'users',u.uid),x=>{
+  if(x.exists()){S=x.data();render()}else if(!x.metadata.fromCache)profile();
+ },e=>app.textContent='Could not load your data: '+e.message+'. Check your Firestore rules.');
+});
+
+function login(){app.innerHTML=`<form id="auth" class="card glow max-w-sm mx-auto mt-16 space-y-3"><div class="flex justify-center">${hole(180)}</div><h1 class="text-4xl text-center">Singularity</h1><p class="text-zinc-400 text-center">Zero escape for forgotten concepts.</p>
+<input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+<p class="text-red-400 text-sm">${esc(err)}</p>
+<button class="btn w-full" value="in">Log in</button><button class="ghost w-full" value="up">Create account</button><button type="button" class="ghost w-full" data-a="google">Continue with Google</button><button type="button" class="ghost w-full" data-x="guest">Try as guest (saved on this device)</button><button type="button" class="text-sm text-zinc-400" data-a="reset">Forgot password?</button></form>`}
+const fail=e=>{err=e.message;login()};
+
+function profile(pop){const p=S||{},h=`<form id="prof" class="card glow max-w-sm mx-auto mt-16 space-y-3"><h2 class="text-2xl">Welcome to Singularity</h2><p class="text-zinc-400 text-sm">Your progress syncs to your account.</p>
+<label class="block">Name<input name="name" required value="${esc(p.name||user.displayName)}"></label>
+<label class="block">Target exam<select name="exam"><option>JEE</option><option ${p.exam==='NEET'?'selected':''}>NEET</option></select></label>
+<label class="block">Exam date<input name="date" type="date" required value="${p.date||''}"></label><button class="btn w-full">Save</button></form>`;pop?modal(pop===true?h.replace('Welcome to Singularity','Your profile'):h):app.innerHTML=h}
+
+let last;
+const flipped=new Set();
+function render(){
+ player();
+ const same=tab===last,sc=[...app.querySelectorAll('.scroll')].map(e=>e.scrollTop),y=scrollY;
+ if(!subjects().includes(subj)){subj='Physics';chap=''}
+ const left=Math.ceil((new Date(S.date+'T00:00')-new Date(day()+'T00:00'))/864e5);
+ const nav=[['Home','house'],['Chapters','book-open'],['Flashcards','layers'],['Calendar','calendar'],['Mistakes','notebook-pen'],['Mocks','chart-line'],['Arcade','gamepad-2']];
+ app.innerHTML=`<div class="shell"><aside><div class="flex items-center gap-2 mb-3">${hole(56)}<div><h1 class="text-xl">Singularity</h1><p class="text-[10px] leading-tight text-zinc-400">Zero escape for forgotten concepts.</p></div></div>
+ ${nav.map(([t,i])=>`<button class="nav ${t===tab?'on':''}" data-a="tab" data-v="${t}"><i data-lucide="${i}" class="w-5"></i>${t}</button>`).join('')}
+ <button class="nav" data-a="break"><i data-lucide="music" class="w-5"></i>Break</button><button class="nav" data-x="data"><i data-lucide="database" class="w-5"></i>Backup</button><button class="nav" data-a="plan"><i data-lucide="bell" class="w-5"></i>Reminders <span class="mono text-xs text-emerald-400">${esc(S.plan)}</span></button><button class="nav" data-a="edit"><i data-lucide="settings" class="w-5"></i>Profile</button><button class="nav" data-a="out"><i data-lucide="log-out" class="w-5"></i>Log out</button></aside>
+ <main class="min-w-0 ${tab!==last?(last=tab,'fade'):''}"><header class="flex flex-wrap gap-3 items-center justify-between mb-4"><div><h2 class="text-4xl md:text-5xl leading-tight">Hi, ${esc(String(S.name).trim())}! Ready for ${S.exam} revision?</h2><p class="mono text-amber-400 text-sm">${left>0?left+' days to '+S.exam:left?'Exam date has passed':'Exam is today'}</p></div>
+ <div class="card glow flex items-center gap-3 !py-2"><i data-lucide="flame" class="text-green-500"></i><b class="mono text-3xl text-emerald-400">${streak()}</b><span class="text-xs">day<br>streak</span><button class="btn" data-a="checkin">${S.days.includes(day())?'Checked in ✓':'Check in'}</button></div></header>${S.session&&tab!=='Study'?`<button class="ghost on w-full mb-3" data-a="tab" data-v="Study">Resume session · <span class="mono sesst">${hms(seg())}</span></button>`:''}${views[tab]()}</main></div>`;
+ if(app.dataset.unsaved)app.insertAdjacentHTML('afterbegin','<p class="text-red-500">This browser is blocking storage, so progress will be lost on reload.</p>');
+ lucide.createIcons();
+ if(same){app.querySelectorAll('.scroll').forEach((e,n)=>e.scrollTop=sc[n]||0);scrollTo(0,y)}
+}
+const subjTabs=()=>`<div class="flex flex-wrap gap-2 mb-3">${subjects().map(s=>`<button class="ghost ${s===subj?'on':''}" data-a="subj" data-v="${s}">${s}</button>`).join('')}</div>`;
+
+const pct=x=>{const l=chapters(x);return Math.round(l.reduce((n,c)=>{const y=S.ch[x+'|'+c];return n+(y?y.t+y.p+y.r.filter(Boolean).length:0)},0)/l.length*20)};
+const PARTS=[['t','NCERT / Theory'],['p','PYQs'],['0','Revision R1'],['1','Revision R2'],['2','Revision R3']];
+const hms=s=>[s/3600,s/60%60,s%60].map(n=>String(n|0).padStart(2,'0')).join(':');
+const seg=()=>{const x=S.session;return x?Math.floor(x.acc+(x.since?(Date.now()-x.since)/1000:0)):0};
+const times=k=>PARTS.filter(([f])=>S.times?.[k]?.[f]).map(([f,l])=>l+' '+hms(S.times[k][f])).join(' · ');
+const pause=()=>{const x=S.session;if(x?.since){x.acc+=(Date.now()-x.since)/1000;x.since=0}};
+setInterval(()=>{if(S?.session?.since&&seg()>14400&&!dlg.open){pause();S.session.acc=14400;save();modal('<h3>Finish check: still studying?</h3><p class="mb-4">The timer passed 4 hours, so it is paused at 4:00:00.</p><div class="space-y-2"><button class="btn" data-a="close">Keep 4 hours</button><button class="ghost w-full" data-a="zero">Reset this part to zero</button></div>')}
+ if(S?.session)document.querySelectorAll('.sesst').forEach(e=>e.textContent=hms(seg()))},1000);
+const embed=u=>{const m=String(u||'').match(/^https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(playlist|album|track|artist|show|episode)\/(\w+)/);return m?`https://open.spotify.com/embed/${m[1]}/${m[2]}`:''};
+let api,ctl,cur='',started=false,auto=false;
+const lists=()=>S.lists??=S.spotify?[{url:S.spotify,name:'My playlist'}]:[];
+const big=on=>{$('#dock').classList.toggle('big',on);$('#shade').hidden=!on;$('#dockbig').textContent=on?'⤡ Minimise':'⤢ Expand'};
+function player(){const url=user&&S?embed(S.spotify):'';if(!api||url===cur)return;cur=url;ctl?.destroy();ctl=null;started=false;$('#sph').innerHTML='<div></div>';$('#dock').hidden=!url;
+ if(url)api.createController($('#sph').firstChild,{uri:'spotify:'+url.split('/embed/')[1].replace('/',':'),width:'100%',height:80},c=>{if(url!==cur)return c.destroy();ctl=c;if(auto){auto=false;started=true;c.play()}})}
+window.onSpotifyIframeApiReady=a=>{api=a;player()};
+document.head.append(Object.assign(document.createElement('script'),{src:'https://open.spotify.com/embed/iframe-api/v1'}));
+// Browsers block sound until the person taps, so the saved playlist starts on the first tap.
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#dockx')){big(false);$('#dock').hidden=true;started=true;return ctl?.pause()}
+ if(t.closest('#dockbig'))return big(!$('#dock').classList.contains('big'));
+ if(t.id==='shade')return big(false);
+ if(ctl&&!started&&!t.closest('[data-a]')){started=true;ctl.play()}});
+const views={
+Study(){const x=S.session;if(!x)return '<p>Open Chapters and tap a chapter name to start.</p>';const k=x.k,c=S.ch[k]||{r:[]};
+ return `<div class="card glow max-w-xl mx-auto text-center"><p class="text-zinc-400">${esc(k.replace('|',' · '))}</p><div class="mono sesst text-6xl my-2 text-emerald-400">${hms(seg())}</div><h3 class="text-2xl mb-2">What are you reading?</h3><p class="text-sm text-zinc-400 mb-3">Tick a part when you finish it. Its time is saved and the timer restarts.</p>${PARTS.map(([f,l])=>{const on=f==='t'?c.t:f==='p'?c.p:c.r[f],t=S.times?.[k]?.[f];return `<button class="ghost w-full mb-2 flex justify-between !py-3 ${on?'on':''}" data-a="part" data-v="${f}"><span>${on?'✓':'○'} ${l}</span><span class="mono">${t?hms(t):''}</span></button>`}).join('')}<div class="flex flex-wrap gap-2 justify-center mt-2"><button class="ghost" data-a="pause">${x.since?'Pause':'Resume'}</button><button class="ghost" data-a="break">Take a break ♫</button><button class="btn" data-a="finish">Finish session</button></div></div>`},
+Home(){const t=day(),all=Object.entries(S.items).sort((a,b)=>a[1].due.localeCompare(b[1].due)),
+ g={Today:all.filter(([,i])=>i.due===t),Missed:all.filter(([,i])=>i.due<t),Upcoming:all.filter(([,i])=>i.due>t)},
+ col={Today:'text-amber-400',Missed:'text-red-500',Upcoming:'text-emerald-400'},
+ week=[-6,-5,-4,-3,-2,-1,0].map(n=>{const d=add(t,n);return[d,(S.log[d]||[]).length]}),max=Math.max(1,...week.map(w=>w[1])),
+ done=Object.values(S.log).flat().filter(x=>x.startsWith('Reviewed')).length;
+ return `<div class="grid lg:grid-cols-3 gap-4"><div class="lg:col-span-2 space-y-4">
+ <div class="card hero"><p class="text-xs tracking-widest">TODAY'S FOCUS</p><h3 class="text-2xl my-1">${g.Missed.length?'Clear your backlog first':g.Today.length?g.Today.length+' revision(s) waiting':'You’re all caught up'}</h3><button class="btn mt-2" data-a="topic">+ Add topic</button></div>
+ ${g.Missed.length?`<div class="card flex flex-wrap gap-2 items-center"><span class="flex-1">Spread your backlog over:</span>${[3,5].map(n=>`<button class="ghost" data-a="spread" data-v="${n}">${n} days</button>`).join('')}</div>`:''}
+ <div class="flex gap-2">${Object.keys(g).map(n=>`<button class="ghost flex-1 ${qt===n?'on':''}" data-a="qt" data-v="${n}">${n} (${g[n].length})</button>`).join('')}</div>
+ <div class="card scroll !max-h-72">${g[qt].map(([k,i])=>`<div class="flex justify-between gap-2 py-2 border-b border-zinc-800"><div><b>${esc(i.name)}</b><p class="mono text-xs ${col[qt]}">${i.due}${i.days?' · days '+i.days.join(', '):''}</p></div><div class="flex gap-2 items-start">${i.due<=t?`<button class="btn" data-a="review" data-v="${esc(k)}">Review</button>`:''}<button class="ghost" data-a="del" data-v="${esc(k)}" aria-label="Remove">✕</button></div></div>`).join('')||'<p class="text-center text-zinc-500 py-8">Nothing here. Add a topic you read today.</p>'}</div></div>
+ <div class="space-y-4"><div class="card grid grid-cols-3 text-center">${[[g.Missed.length,'Missed','text-red-500'],[g.Today.length+g.Upcoming.length,'On track','text-amber-400'],[done,'Reviews','text-emerald-400']].map(([n,l,c])=>`<div><b class="mono text-3xl ${c}">${n}</b><p class="text-xs">${l}</p></div>`).join('')}</div>
+ <div class="card"><h3 class="mb-2">Last 7 days</h3><div class="flex gap-2 items-end h-24">${week.map(([d,n])=>`<div class="flex-1 text-center text-xs"><span class="mono">${n||''}</span><div class="rounded-md bg-gradient-to-t from-emerald-700 to-green-400" style="height:${4+n/max*60}px"></div>${'SMTWTFS'[new Date(d+'T00:00').getDay()]}</div>`).join('')}</div></div>
+ <div class="card grid grid-cols-3 text-center text-xs">${subjects().map(x=>`<div><div class="sr mono"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="val" cx="22" cy="22" r="19" pathLength="100" style="stroke-dashoffset:${100-pct(x)}"/></svg><span>${pct(x)}%</span></div><p class="mt-1">${x}</p></div>`).join('')}</div></div></div>`},
+Chapters(){const list=chapters(subj),n11=SYL[subj].split('/')[0].split('|').length;
+ return subjTabs()+`<div class="flex gap-2 mb-3 items-center">${[11,12].map(x=>`<button class="ghost ${cls===x?'on':''}" data-a="cls" data-v="${x}">Class ${x}</button>`).join('')}<span class="mono text-emerald-400">${pct(subj)}% done</span></div><div class="scroll grid xl:grid-cols-2 gap-3 content-start">`+list.map((c,n)=>{if((n<n11)!==(cls===11))return '';const k=subj+'|'+c,x=S.ch[k]||{r:[]},b=(f,l,on)=>`<button class="ghost ${on?'on':''}" data-a="mark" data-k="${esc(k)}" data-v="${f}">${l}</button>`;
+  return `<div class="card"><button class="text-left font-semibold underline decoration-green-400" data-a="study" data-k="${esc(k)}">${c} ▶</button><p class="mono text-xs text-zinc-400">${times(k)}</p><div class="flex flex-wrap gap-2 mt-2">${b('t','Theory',x.t)}${b('p','PYQs',x.p)}${[0,1,2].map(r=>b(r,'R'+(r+1),x.r[r])).join('')}${S.items[k]?'<span class="text-emerald-400 text-sm self-center">In queue</span>':`<button class="btn" data-a="start" data-k="${esc(k)}">Start revision cycle</button>`}</div></div>`}).join('')+'</div>'},
+Flashcards(){const all=[...CARDS,...S.cards].filter(c=>c.s===subj),list=all.filter(c=>!chap||c.c===chap).sort((a,b)=>(S.fc[a.id]==='m')-(S.fc[b.id]==='m'));
+ return subjTabs()+`<div class="flex gap-2 mb-3"><select id="chap" aria-label="Chapter"><option value="">All chapters</option>${[...new Set(all.map(c=>c.c))].map(c=>`<option ${c===chap?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn shrink-0" data-a="newcard">Add card</button></div><div class="scroll grid sm:grid-cols-2 lg:grid-cols-3 gap-3 content-start">`+(list.map(c=>`<div><div class="flip ${flipped.has(c.id)?'f':''}" tabindex="0" role="button" data-a="flip" data-k="${c.id}"><div class="inner"><div class="face card"><small class="text-zinc-400">${esc(c.c)}</small><p>${esc(c.q)}</p></div><div class="face back card mono whitespace-pre-wrap">${esc(c.a)}</div></div></div><div class="flex gap-2 mt-1"><button class="ghost ${S.fc[c.id]==='r'?'!border-amber-400 text-amber-400':''}" data-a="fc" data-k="${c.id}" data-v="r">Need review</button><button class="ghost ${S.fc[c.id]==='m'?'on':''}" data-a="fc" data-k="${c.id}" data-v="m">Mastered</button>${c.id[0]==='c'?`<button class="ghost" data-a="editcard" data-k="${c.id}">Edit</button><button class="ghost" data-a="delcard" data-k="${c.id}">Delete</button>`:''}</div></div>`).join('')||'<p>No cards yet. Add one.</p>')+'</div>'},
+Calendar(){const[y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),items=Object.values(S.items);
+ let cells='<i></i>'.repeat(first.getDay());
+ for(let d=1;d<=new Date(y,m,0).getDate();d++){const k=month+'-'+String(d).padStart(2,'0'),due=items.some(i=>i.due===k);
+  cells+=`<button class="ghost mono ${k===sel?'glow':''}" data-a="date" data-v="${k}">${d}<div class="h-3 text-xs leading-3">${S.log[k]?'<span class="text-emerald-400">●</span>':''}${due?`<span class="${k<day()?'text-red-500':'text-amber-400'}">●</span>`:''}</div></button>`}
+ return `<div class="flex justify-between mb-2"><button class="ghost" data-a="month" data-v="-1">Previous</button><h2>${first.toLocaleDateString('en',{month:'long',year:'numeric'})}</h2><button class="ghost" data-a="month" data-v="1">Next</button></div><div class="grid grid-cols-7 gap-1 text-center">${[...'SMTWTFS'].map(d=>`<b>${d}</b>`).join('')}${cells}</div>
+ <div class="card mt-3"><h3>${sel}</h3>${(S.log[sel]||[]).map(t=>`<p>✓ ${esc(t)}</p>`).join('')}${items.filter(i=>i.due===sel).map(i=>`<p class="text-amber-400">Scheduled: ${esc(i.name)}</p>`).join('')||''}${!S.log[sel]&&!items.some(i=>i.due===sel)?'<p class="text-zinc-500">No revision on this date.</p>':''}</div>`}
+};
+const modal=h=>{dlg.innerHTML=`<div class="sheet"><p class="text-xs text-zinc-500 mb-3">SINGULARITY · Zero escape for forgotten concepts.</p><button class="x" data-a="close" aria-label="Close">✕</button><div class="ico"></div>${h}</div>`;
+ const t=dlg.querySelector('h2,h3')?.textContent||'',ic=/Remind/.test(t)?'bell':/break/.test(t)?'music':/Saved/.test(t)?'check':/card/.test(t)?'layers':/topic/.test(t)?'plus':/Welcome|profile/i.test(t)?'user':/Finish/.test(t)?'timer':'brain';
+ dlg.querySelector('.ico').innerHTML=`<i data-lucide="${ic}"></i>`;lucide.createIcons();if(!dlg.open)dlg.showModal()};
+
+let end=0,tick,ac;
+const chime=()=>[660,880,1320].forEach((f,n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n*.25;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.6)});
+const show=s=>$('#clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const{a,v,k}=el.dataset;
+ if(a==='google')return signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
+ if(a==='reset'){const m=$('[name=email]').value;return m?sendPasswordResetEmail(auth,m).then(()=>{err='Reset email sent.';login()},fail):fail({message:'Enter your email first.'})}
+ if(a==='timer'){ac??=new AudioContext();ac.resume();clearInterval(tick);end=Date.now()+v*6e4;show(v*60);tick=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));show(s);if(!s){clearInterval(tick);$('#clock').textContent='Break time!';$('#clock').closest('details').classList.remove('running');chime();if(S){(S.focus??={})[day()]=(S.focus[day()]||0)+1;save()}if(!dlg.open)document.querySelector('[data-a=break]')?.click()}},500);return}
+ if(a==='stop'){clearInterval(tick);return show(1500)}
+ if(a==='close'){dlg.close();dlg.innerHTML='';return}
+ if(a==='flip'){flipped[el.classList.toggle('f')?'add':'delete'](k);return}
+ if(!S)return;
+ if(a==='out')return user.guest?location.reload():signOut(auth);
+ if(a==='edit')return profile(true);
+ if(a==='tab'){tab=v;return render()}
+ if(a==='study'){if(S.session&&S.session.k!==k)return modal('<h3>Finish your current session</h3><button class="btn" data-a="goto">Go to it</button>');S.session??={k,acc:0,since:Date.now()};tab='Study';return save()}
+ if(a==='goto'){dlg.close();tab='Study';return render()}
+ if(a==='zero'){if(S.session)S.session.acc=0;dlg.close();return save()}
+ if(a==='pause'){const x=S.session;x.since?pause():x.since=Date.now();return save()}
+ if(a==='part'){const x=S.session,k=x.k,c=ch(k);if(v==='t'?c.t:v==='p'?c.p:c.r[v]){if(v==='t')c.t=false;else if(v==='p')c.p=false;else c.r[v]=false;delete S.times?.[k]?.[v];return save()}
+  S.times??={};(S.times[k]??={})[v]=seg();x.acc=0;if(x.since)x.since=Date.now();
+  if(v==='t'){c.t=true;queue(k,k.split('|')[1])}else if(v==='p')c.p=true;else c.r[v]=true;
+  log('Completed '+PARTS.find(p=>p[0]===v)[1]+': '+k.split('|')[1]+' ('+hms(S.times[k][v])+')');active();return save()}
+ if(a==='finish'){delete S.session;tab='Chapters';return save()}
+ if(a==='break'){if(S.session){pause();save()}return modal(`<h3>Take a break</h3><p class="text-sm text-zinc-400 mb-4">${S.session?'Study timer paused. ':''}Pick a saved playlist.</p>
+ <div class="space-y-2 mb-4 max-h-56 overflow-auto">${lists().map((p,n)=>`<div class="flex gap-2"><button class="ghost flex-1 text-left !py-3 ${p.url===S.spotify?'on':''}" data-a="pick" data-v="${n}">▶ ${esc(p.name)}</button><button class="ghost" data-a="rmsp" data-v="${n}" aria-label="Remove playlist">✕</button></div>`).join('')||'<p class="text-zinc-500">No playlists saved yet.</p>'}</div>
+ <div class="space-y-2"><input id="spn" aria-label="Playlist name" placeholder="Playlist name"><input id="sp" aria-label="Spotify playlist link" placeholder="Paste playlist link"><button class="btn" data-a="savesp">Add playlist</button><button class="ghost w-full" data-a="tab" data-v="Arcade">Games, sounds and reset</button></div>`)}
+ if(a==='savesp'){const u=$('#sp').value.trim(),l=lists();if(!embed(u)){$('#sp').value='';$('#sp').placeholder='Use an https://open.spotify.com/ link';return}
+  const old=l.find(p=>embed(p.url)===embed(u)),name=$('#spn').value.trim();if(old){if(name)old.name=name}else l.push({url:u,name:name||'Playlist '+(l.length+1)});
+  S.spotify=old?old.url:u;save();return document.querySelector('[data-a=break]').click()}
+ if(a==='pick'){const u=lists()[v].url,same=embed(u)===cur;S.spotify=u;dlg.close();dlg.innerHTML='';auto=!same;save();$('#dock').hidden=false;big(true);if(same){started=true;ctl?.resume()}return}
+ if(a==='rmsp'){const[p]=lists().splice(v,1);if(p.url===S.spotify)S.spotify=S.lists[0]?.url||'';save();return document.querySelector('[data-a=break]').click()}
+ if(a==='qt'){qt=v;return render()}
+ if(a==='cls'){cls=Number(v);return render()}
+ if(a==='plan')return modal(`<div class="space-y-3"><h3>Reminder days</h3><p class="text-sm">Current: <b class="text-emerald-400">${S.plan?'days '+esc(S.plan):'standard 1 → 3 → 7 → 14 → 30'}</b></p><div class="flex flex-wrap gap-2"><button class="ghost" data-a="preset" data-v="4, 5, 15">4, 5, 15</button><button class="ghost" data-a="preset" data-v="2, 7, 21">2, 7, 21</button><button class="ghost" data-a="preset" data-v="">Standard</button></div><input id="planin" aria-label="Days after reading" placeholder="Type days, e.g. 4, 5, 15" value="${esc(S.plan)}"><label class="flex gap-2 text-sm"><input type="checkbox" id="planall" class="!w-auto" checked>Also update topics already in my queue</label><button class="btn" data-a="saveplan">Save reminders</button></div>`);
+ if(a==='preset'){$('#planin').value=v;return}
+ if(a==='saveplan'){const d=parse($('#planin').value),all=$('#planall').checked?Object.values(S.items):[];S.plan=d.join(', ');
+  all.forEach(i=>{if(d.length){i.start??=day();i.days=d;i.stage=0;i.due=add(i.start,d[0]);if(i.due<=day())i.due=add(day(),1)}else if(i.days){delete i.days;delete i.start;i.stage=0}});
+  save();return modal(`<h3 class="text-emerald-400">Saved ✓</h3><p>Reminders: ${d.length?'days '+S.plan+' after reading':'standard 1 → 3 → 7 → 14 → 30'}. ${all.length} topic(s) in your queue updated.</p>`)}
+ if(a==='subj'){subj=v;chap='';return render()}
+ if(a==='date'){sel=v;return render()}
+ if(a==='month'){const[y,m]=month.split('-').map(Number);month=day(new Date(y,m-1+Number(v),1)).slice(0,7);return render()}
+ if(a==='topic')return modal(`<form id="topic" class="space-y-3"><h3>Add weak topic</h3><input name="name" placeholder="Topic" required><textarea name="notes" placeholder="Quick revision notes"></textarea><label class="block text-sm">Remind me on days<input name="plan" value="${esc(S.plan)}" placeholder="e.g. 4, 5, 15"></label><button class="btn">Add to queue</button></form>`);
+ if(a==='editcard'){const c=S.cards.find(c=>c.id===k);return modal(`<form id="editcard" class="space-y-3"><h3>Edit card</h3><input type="hidden" name="cid" value="${k}"><input name="q" aria-label="Question" required value="${esc(c.q)}"><textarea name="a" aria-label="Answer" required>${esc(c.a)}</textarea><button class="btn">Save card</button></form>`)}
+ if(a==='delcard'){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Sure?';return}S.cards=S.cards.filter(c=>c.id!==k);delete S.fc[k];delete S.items['f'+k];return save()}
+ if(a==='spread'){Object.values(S.items).filter(i=>i.due<day()).forEach((i,n)=>i.due=add(day(),n%v));return save()}
+ if(a==='newcard')return modal(`<form id="card" class="space-y-3"><h3>Add formula card for ${subj}</h3><select name="c">${chapters(subj).map(c=>`<option>${c}</option>`).join('')}</select><input name="q" placeholder="Front: question" required><textarea name="a" placeholder="Back: formula or answer" required></textarea><button class="btn">Save card</button></form>`);
+ if(a==='review'){const i=S.items[v];return modal(`<h3>${esc(i.name)}</h3><p class="my-2 whitespace-pre-wrap">${esc(i.notes)||'Recall it from memory, then check your notes.'}</p><p class="mb-2">How was your recall?</p><div class="grid grid-cols-3 gap-2">${['Shaky','Good','Mastered'].map((r,n)=>`<button class="btn" data-a="rate" data-k="${esc(v)}" data-v="${n}">${r}</button>`).join('')}</div>`)}
+ if(a==='checkin')active();
+ if(a==='start')queue(k,k.split('|')[1]);
+ if(a==='mark'){const c=ch(k);if(v==='t'){c.t=!c.t;if(c.t)queue(k,k.split('|')[1])}else if(v==='p')c.p=!c.p;else c.r[v]=!c.r[v]}
+ if(a==='del'){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Remove?';return}delete S.items[v]}
+ if(a==='rate'){const i=S.items[k];if(!i)return;
+  // Shaky: step back, see it tomorrow. Good: one rung up. Mastered: skip a rung.
+  if(i.days){const d=i.days,t=add(day(),1);if(v>0)i.stage++;i.due=v==0?t:i.stage<d.length?add(i.start,d[i.stage]):add(day(),d.at(-1)-(d.at(-2)||0));if(i.due<t)i.due=t}
+  else{i.stage=Math.max(0,Math.min(4,i.stage+[-1,1,2][v]));i.due=add(day(),v==0?1:LAD[i.stage])}
+  if(S.ch[k]||k.includes('|')){const r=ch(k).r,n=r.indexOf(false);if(v>0&&n>=0)r[n]=true}
+  log('Reviewed: '+i.name);active();dlg.close()}
+ if(a==='fc'){S.fc[k]=v;active();const c=[...CARDS,...S.cards].find(c=>c.id===k);if(v==='r')queue('f'+k,c.q,c.a,'');if(!S.log[day()]?.includes('Flashcards: '+c.c))log('Flashcards: '+c.c)}
+ save();
+});
+dlg.addEventListener('cancel',()=>dlg.innerHTML='');
+document.addEventListener('keydown',e=>{if(e.target.matches('.flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{if(e.target.id==='chap'){chap=e.target.value;render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=e.target.id;
+ if(id==='auth'){err='';return (e.submitter?.value==='up'?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,f.email,f.pw).catch(fail)}
+ if(id==='prof')S={days:[],items:{},ch:{},cards:[],fc:{},log:{},...S,...f};
+ if(id==='editcard'){const c=S.cards.find(c=>c.id===f.cid);if(c){c.q=f.q;c.a=f.a}}
+ if(id==='topic')queue('w'+Date.now(),f.name,f.notes,f.plan);
+ if(id==='plan')S.plan=parse(f.plan).join(', ');
+ if(id==='card')S.cards.push({id:'c'+Date.now(),s:subj,...f});
+ dlg.close();save();
+});
+/* ---- extra packs ---- */
+let G=null,gt,ac2,noise={},prevDue=null;
+const audio=()=>{ac2??=new AudioContext();ac2.resume();return ac2};
+const beep=f=>{if(S?.mute)return;const a=audio(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.12)};
+function sound(type){if(noise[type]){noise[type].stop();delete noise[type];return}
+ const a=audio(),b=a.createBuffer(1,a.sampleRate*4,a.sampleRate),d=b.getChannelData(0);let l=0;
+ for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=type==='Brown noise'?l*3:w*.25}
+ const s=a.createBufferSource(),f=a.createBiquadFilter();s.buffer=b;s.loop=true;f.frequency.value=type==='Rain'?2500:900;s.connect(f).connect(a.destination);s.start();noise[type]=s}
+const rnd=n=>Math.random()*n|0,mix=a=>[...a].sort(()=>Math.random()-.5);
+const deck=()=>[...CARDS,...S.cards].filter(c=>subjects().includes(c.s));
+function ask(){if(G.type==='math'){const x=11+rnd(30),p=[5,10,20,25][rnd(4)],sq=rnd(2);G.q=sq?x+'² = ?':p+'% of '+x*20+' = ?';G.a=String(sq?x*x:x*p/5)}
+ else{const c=mix(deck())[0];G.q=c.q;G.a=c.a;G.opts=mix([c.a,...mix(deck().filter(o=>o.s===c.s&&o.a!==c.a)).slice(0,3).map(o=>o.a)])}}
+function start(type){clearInterval(gt);if(type==='match'){const p=mix(deck()).slice(0,4);G={type,p,right:mix(p),sel:null,done:[],t0:Date.now()}}
+ else{G={type,score:0,combo:0,left:type==='math'?30:60};ask();gt=setInterval(()=>{const e=$('#gt');if(--G.left<=0){clearInterval(gt);G.over=true;render()}else if(e)e.textContent=G.left+'s'},1000)}render()}
+function answer(x){if(String(x).trim()===G.a){G.score++;G.combo++;beep(880)}else{G.combo=0;beep(220)}ask();render()}
+const confetti=()=>{for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;top:-10px;left:${rnd(100)}vw;width:8px;height:12px;background:#10B981;z-index:50;pointer-events:none`;document.body.append(e);e.animate([{transform:'none'},{transform:`translateY(105vh) rotate(${rnd(720)}deg)`}],{duration:1200+rnd(1200)}).onfinish=()=>e.remove()}};
+const home=views.Home.bind(views);
+views.Home=()=>{const t=day(),xp=S.days.length*10+Object.values(S.log).flat().length*15,due=Object.values(S.items).filter(i=>i.due<=t).length;
+ if(prevDue>0&&!due)setTimeout(confetti);prevDue=due;
+ const q=[['Review 3 topics',(S.log[t]||[]).filter(x=>x.startsWith('Reviewed')).length,3],['Finish 1 focus block',S.focus?.[t]||0,1],['Rate 10 flashcards',S.flips?.[t]||0,10]];
+ return `<div class="card mb-4"><div class="flex justify-between"><b>Level ${1+(xp/200|0)} · <span class="mono text-emerald-400">${xp} XP</span></b><span class="text-xs text-zinc-400">1 streak freeze per week</span></div><div class="xp"><i style="--w:${xp%200/2}%"></i></div><div class="grid sm:grid-cols-3 gap-2 mt-2">${q.map(([n,v,m])=>`<div class="ghost ${v>=m?'on':''}">${v>=m?'✓':'○'} ${n} <span class="mono">${Math.min(v,m)}/${m}</span></div>`).join('')}</div></div>`+home()};
+views.Arcade=()=>{let g='';
+ if(G?.type==='match')g=G.done.length===4?`<h3>Matched in ${G.secs}s</h3>`:`<div class="grid grid-cols-2 gap-2">${G.p.map((c,n)=>`<button class="ghost ${G.sel===c.id?'on':''}" ${G.done.includes(c.id)?'disabled style="opacity:.3"':''} data-x="left" data-v="${c.id}">${esc(c.q)}</button><button class="ghost mono" style="text-transform:none" data-x="right" data-v="${G.right[n].id}" ${G.done.includes(G.right[n].id)?'disabled':''}>${esc(G.right[n].a)}</button>`).join('')}</div>`;
+ else if(G?.over)g=`<h3>Score: ${G.score}</h3>`;
+ else if(G)g=`<p class="mono"><span id="gt">${G.left}s</span> · score ${G.score}${G.combo>1?' · ×'+G.combo:''}</p><h3 class="my-2">${esc(G.q)}</h3>`+(G.type==='math'?`<form id="math"><input name="n" inputmode="decimal" autofocus aria-label="Answer"></form>`:G.opts.map(o=>`<button class="ghost w-full mb-2" style="text-transform:none" data-x="opt" data-v="${esc(o)}">${esc(o)}</button>`).join(''));
+ const b=(x,v,l,on)=>`<button class="ghost ${on?'on':''}" data-x="${x}" data-v="${v}">${l}</button>`;
+ return `<div class="card mb-3 flex flex-wrap gap-2">${b('game','quiz','60s Quiz')}${b('game','math','Math Sprint')}${b('game','match','Formula Match')}${b('mute','',S.mute?'Sounds off':'Sounds on')}</div>${g?`<div class="card mb-3 text-center">${g}</div>`:''}<div class="card flex flex-wrap gap-2">${b('noise','Rain','Rain',noise.Rain)}${b('noise','Brown noise','Brown noise',noise['Brown noise'])}${b('breathe','','Box breathing')}${b('eyes','','20-20-20 eyes')}</div>`};
+views.Mistakes=()=>`<form id="mistake" class="card grid sm:grid-cols-2 gap-2 mb-3"><select name="s" aria-label="Subject">${subjects().map(s=>`<option>${s}</option>`).join('')}</select><input name="c" required placeholder="Chapter / question"><select name="r" aria-label="Reason"><option>Silly</option><option>Formula</option><option>Concept</option><option>Time</option></select><input name="fix" required placeholder="Fix / takeaway"><button class="btn sm:col-span-2">Log mistake</button></form>`+(S.mistakes||[]).map(m=>`<div class="card mb-2 flex justify-between gap-2"><div><b>${esc(m.c)}</b><p class="text-xs text-zinc-400">${esc(m.s)} · ${esc(m.r)}</p><p>${esc(m.fix)}</p></div><button class="ghost" data-x="delm" data-v="${esc(m.id)}">✕</button></div>`).join('');
+views.Mocks=()=>{const max=S.exam==='NEET'?720:300,m=[...(S.mocks||[])].sort((a,b)=>a.date.localeCompare(b.date)),pt=(x,n)=>`${m.length>1?n/(m.length-1)*300+10:160},${110-Math.max(0,x.score)/max*100}`;
+ return `<form id="mock" class="card grid sm:grid-cols-4 gap-2 mb-3"><input name="date" type="date" required value="${day()}"><input name="score" type="number" min="${-max/4}" max="${max}" required placeholder="Score /${max}"><input name="acc" type="number" min="0" max="100" placeholder="Accuracy %"><input name="mins" type="number" min="0" placeholder="Minutes"><button class="btn sm:col-span-4">Add mock</button></form>${m.length?`<svg viewBox="0 0 320 120" class="card w-full mb-3"><polyline fill="none" stroke="#10B981" stroke-width="2" points="${m.map(pt).join(' ')}"/>${m.map((x,n)=>`<circle r="3" fill="#10B981" cx="${pt(x,n).split(',')[0]}" cy="${pt(x,n).split(',')[1]}"/>`).join('')}</svg>`:''}${[...m].reverse().map(x=>`<div class="card mb-2 flex justify-between"><span class="mono">${esc(x.date)} · ${+x.score}/${max} · ${+x.acc||0}% · ${+x.mins||0} min</span><button class="ghost" data-x="delk" data-v="${esc(x.id)}">✕</button></div>`).join('')}`};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-x],[data-a]');if(!el)return;const{x,v,a}=el.dataset;
+ if(x==='guest'){user={uid:'guest',guest:true};try{S=JSON.parse(localStorage.getItem('looprev'))}catch{}return S?render():profile()}
+ if(!S)return;
+ if(a==='tab'&&dlg.open)dlg.close();
+ if(a==='fc'){(S.flips??={})[day()]=(S.flips[day()]||0)+1;return save()}
+ if(x==='game')return start(v);
+ if(x==='opt')return answer(v);
+ if(x==='left'){G.sel=v;return render()}
+ if(x==='right'){if(G.sel===v){G.done.push(v);beep(880);if(G.done.length===4)G.secs=Math.round((Date.now()-G.t0)/1000)}else beep(220);return render()}
+ if(x==='noise'){sound(v);return render()}
+ if(x==='mute'){S.mute=!S.mute;return save()}
+ if(x==='breathe'){const s=['Breathe in','Hold','Breathe out','Hold'];let n=0;modal('<h3>Box breathing</h3><p id="br" class="text-3xl mb-3">Breathe in</p>');const i=setInterval(()=>{const p=$('#br');if(!p||!dlg.open||++n>=16)return clearInterval(i);p.textContent=s[n%4]},4000)}
+ if(x==='eyes'){let n=20;modal('<h3>Break your screen stare</h3><p>Look about 6 metres away.</p><p id="ey" class="mono text-5xl my-3">20</p>');const i=setInterval(()=>{const p=$('#ey');if(!p||!dlg.open)return clearInterval(i);p.textContent=--n;if(!n){clearInterval(i);beep(880)}},1000)}
+ if(x==='delm'){S.mistakes=S.mistakes.filter(m=>m.id!==v);delete S.items[v];save()}
+ if(x==='delk'){S.mocks=S.mocks.filter(m=>m.id!==v);save()}
+ if(x==='data')modal('<h3>Backup and card import</h3><div class="space-y-3"><button class="ghost w-full" data-x="export">Export backup</button><label class="block">Restore backup (replaces current data)<input type="file" id="imp" accept=".json"></label><textarea id="bulk" rows="4" placeholder="One card per line: Question ~ Answer"></textarea><select id="bs">'+subjects().map(s=>'<option>'+s+'</option>').join('')+'</select><button class="btn" data-x="bulk">Import cards</button></div>');
+ if(x==='export'){const l=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:'singularity-backup.json'});l.click()}
+ if(x==='bulk'){const s=$('#bs').value,add=$('#bulk').value.split('\n').map(l=>l.split('~')).filter(p=>p[0]?.trim()&&p[1]?.trim()).map((p,n)=>({id:'c'+Date.now()+n,s,c:'Imported',q:p[0].trim(),a:p.slice(1).join('~').trim()}));S.cards.push(...add);save();modal('<h3>Saved ✓</h3><p>'+add.length+' cards imported.</p>')}
+});
+document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.days)||!d.items||!d.ch||!Array.isArray(d.cards))throw 0;
+ d.exam=d.exam==='NEET'?'NEET':'JEE';d.date=/^\d{4}-\d\d-\d\d$/.test(d.date)?d.date:S.date;d.cards=d.cards.filter(c=>/^\w+$/.test(c.id));delete d.session;S={fc:{},log:{},...d};save();modal('<h3>Saved ✓</h3><p>Backup restored.</p>')}catch{modal('<h3>That file is not a Singularity backup</h3>')}});
+document.addEventListener('submit',e=>{const id=e.target.id;if(!['math','mistake','mock'].includes(id))return;const f=Object.fromEntries(new FormData(e.target));
+ if(id==='math')return answer(f.n);
+ if(id==='mistake'){const m={id:'m'+Date.now(),...f};(S.mistakes??=[]).unshift(m);queue(m.id,'Mistake: '+f.c,f.fix,'')}
+ else (S.mocks??=[]).push({id:'k'+Date.now(),...f});save()});
+/* black-hole logo reactions */
+function pulse(svg){if(svg.classList.contains('pulse'))return;svg.classList.add('pulse');
+ const spins=svg.getAnimations({subtree:true}).filter(a=>a.animationName),rate=r=>spins.forEach(a=>a.updatePlaybackRate(r));rate(6);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let n=0;n<8;n++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',2.6);svg.querySelector('.fall').append(c);
+  c.animate(Array.from({length:13},(_,k)=>{const t=k/12,a=n*Math.PI/4+t*4.5,r=58*(1-t);return{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*(.45+.3*t)}px) scale(${1-t*.8})`,opacity:t>.85?0:1}}),{duration:900+n*60,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove()}
+ setTimeout(()=>{rate(1);svg.classList.remove('pulse')},1400)}
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hole');if(h)pulse(h)});
+document.addEventListener('pointerover',e=>{const h=e.target.closest('.hole');if(h&&e.pointerType==='mouse'&&!h.contains(e.relatedTarget))pulse(h)});
+/* dashboard micro-animations: replayed after each re-render */
+const tween={};let burstAt=0,pulseAt=0,indPos=null,qPos=null,lastQ=null;
+function move(key,to,set){const r=tween[key]??={from:0,to:0,at:0};if(r.to!==to)Object.assign(r,{from:r.to,to,at:Date.now()});
+ if(Date.now()-r.at<800){set(r.from);document.body.offsetWidth;requestAnimationFrame(()=>set(r.to))}}
+new MutationObserver(()=>{
+ app.querySelectorAll('.sr .val').forEach((e,n)=>move('r'+n,100-parseFloat(e.style.strokeDashoffset),v=>e.style.strokeDashoffset=100-v));
+ const x0=app.querySelector('.xp');if(x0){const q=x0.parentElement.querySelectorAll('.grid>.on').length;if(lastQ!==null&&q>lastQ){burstAt=pulseAt=Date.now()}lastQ=q}
+ const tab0=app.querySelector('[data-a=qt].on');if(tab0){const p=document.createElement('span');p.className='qpill';tab0.parentElement.append(p);const pos={left:tab0.offsetLeft+'px',width:tab0.offsetWidth+'px',top:tab0.offsetTop+'px',height:tab0.offsetHeight+'px'};Object.assign(p.style,qPos||pos);p.offsetWidth;Object.assign(p.style,pos);qPos=pos;tab0.parentElement.classList.add('qtabs')}
+ const x=app.querySelector('.xp i');if(x)move('xp',parseFloat(x.style.getPropertyValue('--w')),v=>x.style.setProperty('--w',v+'%'));
+ const on=app.querySelector('aside .nav.on');
+ if(on){const d=document.createElement('span');d.className='navbar-ind';on.parentNode.append(d);
+  const set=p=>Object.assign(d.style,p),pos={top:on.offsetTop+'px',left:on.offsetLeft+'px',width:on.offsetWidth+'px',height:on.offsetHeight+'px'};
+  set(indPos||pos);d.offsetWidth;set(pos);indPos=pos}
+ if(Date.now()-burstAt<900){const c=app.querySelector('[data-a=checkin]')?.parentElement;if(c)c.classList.add('burst')}
+ if(Date.now()-pulseAt<600)app.querySelectorAll('.hole').forEach(pulse);
+}).observe(app,{childList:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a=checkin]'))burstAt=Date.now();
+ if(e.target.closest('[data-a=rate],[data-a=part]:not(.on)'))pulseAt=Date.now()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=timer],[data-a=stop]');if(b)b.closest('details').classList.toggle('running',b.dataset.a==='timer')});
+</script>
+</body></html>
